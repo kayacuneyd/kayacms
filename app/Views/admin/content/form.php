@@ -142,9 +142,8 @@ $defaultLocale = $defaultLocale ?? 'tr';
         </script>
 
         <div>
-            <label class="ck-block ck-text-sm ck-font-medium ck-text-gray-700 ck-mb-2">Body</label>
-            <div id="editor-body" class="ck-w-full ck-border ck-border-gray-300 ck-rounded-md" style="min-height: 320px;"></div>
-            <input type="hidden" name="body" id="body-input" value="<?= htmlspecialchars($item->body ?? ($source->body ?? ''), ENT_QUOTES, 'UTF-8') ?>">
+            <label for="body-input" class="ck-block ck-text-sm ck-font-medium ck-text-gray-700 ck-mb-2">Body (HTML)</label>
+            <textarea name="body" id="body-input" rows="16" class="ck-w-full ck-px-3 ck-py-2 ck-border ck-border-gray-300 ck-rounded-md"><?= esc($item->body ?? ($source->body ?? '')) ?></textarea>
             <div class="ck-flex ck-items-center ck-justify-between ck-mt-2">
                 <p class="ck-text-xs ck-text-gray-500">Source is stored as-is; output is sanitised through the ContentRenderer pipeline (<code>content.render.html</code> filter).</p>
                 <button type="button" id="preview-toggle" class="ck-px-4 ck-py-2 ck-bg-gray-100 ck-text-gray-700 ck-rounded hover:ck-bg-gray-200">Preview Rendered HTML</button>
@@ -215,7 +214,6 @@ $defaultLocale = $defaultLocale ?? 'tr';
     </form>
 </div>
 
-<script src="<?= base_url('assets/vendor/ckeditor/ckeditor.js') ?>"></script>
 <script>
     function slugify(text) {
         return text
@@ -281,35 +279,4 @@ $defaultLocale = $defaultLocale ?? 'tr';
         }
     });
 
-    ClassicEditor
-        .create(document.querySelector('#editor-body'), {
-            toolbar: [
-                'heading', '|',
-                'bold', 'italic', 'link', '|',
-                'bulletedList', 'numberedList', 'blockQuote', '|',
-                'insertTable', 'mediaEmbed', '|',
-                'undo', 'redo'
-            ],
-            heading: {
-                options: [
-                    { model: 'paragraph', title: 'Paragraph', class: 'ck-heading_paragraph' },
-                    { model: 'heading1', view: 'h1', title: 'Heading 1', class: 'ck-heading_heading1' },
-                    { model: 'heading2', view: 'h2', title: 'Heading 2', class: 'ck-heading_heading2' },
-                    { model: 'heading3', view: 'h3', title: 'Heading 3', class: 'ck-heading_heading3' }
-                ]
-            }
-        })
-        .then(editor => {
-            const initialBody = document.getElementById('body-input').value;
-            if (initialBody) {
-                editor.setData(initialBody);
-            }
-
-            document.getElementById('content-form').addEventListener('submit', function () {
-                document.getElementById('body-input').value = editor.getData();
-            });
-        })
-        .catch(error => {
-            console.error('CKEditor error:', error);
-        });
 </script>

@@ -1,5 +1,7 @@
 # KayaCMS Geliştirme Planı
 
+> **Current editor state (2026-12-06):** Admin content editing uses an HTML textarea with server-side preview. The earlier CKEditor integration described below is historical; its third-party bundle was not present in the repository. Reintroducing a rich-text editor requires a reproducible package and license review.
+
 Bu doküman KayaCMS'in mevcut mimarisini, tamamlanan özelliklerini ve gelecekteki geliştirme yol haritasını içerir.
 
 ## Proje Vizyonu

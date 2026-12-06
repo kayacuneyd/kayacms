@@ -24,7 +24,7 @@ GDPR export and a full admin panel — deployable to shared hosting or a VPS.
 - **Web-cron**: token-protected HTTP scheduler for shared hosting
   (`GET cron/run/{token}`) — no shell cron required.
 - **Other**: GDPR export, magic-link passwordless login, backups & maintenance
-  mode, CKEditor 5 (local package), multilingual content.
+  mode, an accessible HTML textarea with server-side preview, multilingual content.
 
 ## Requirements
 

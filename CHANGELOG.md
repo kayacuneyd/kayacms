@@ -3,6 +3,12 @@
 All notable changes to this project are documented in this file. This project
 follows [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+- Repair test bootstrap so database migrations run before feature tests.
+- Replace missing, untracked CKEditor bundle with a usable HTML textarea and retain server-side preview; rich-text toolbar is temporarily unavailable.
+- Remove starter database fixture tests that reset application migrations.
+
 ## [1.1.0] - 2026-08-21
 
 ### Added
